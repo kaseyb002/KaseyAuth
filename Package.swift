@@ -1,22 +1,74 @@
 // swift-tools-version: 6.2
-// The swift-tools-version declares the minimum version of Swift required to build this package.
 
 import PackageDescription
 
 let package = Package(
     name: "KaseyAuth",
+    platforms: [
+        .iOS(.v17),
+        .macOS(.v10_15),
+        .tvOS(.v13),
+        .watchOS(.v6),
+    ],
     products: [
-        // Products define the executables and libraries a package produces, making them visible to other packages.
-        .library(
-            name: "KaseyAuth",
-            targets: ["KaseyAuth"]
-        ),
+        .library(name: "KaseyAuthClient", targets: ["KaseyAuthClient"]),
+        .library(name: "KaseyAuthDataStore", targets: ["KaseyAuthDataStore"]),
+        .library(name: "KaseyAuthModel", targets: ["KaseyAuthModel"]),
+        .library(name: "KaseyAuthTokenProvider", targets: ["KaseyAuthTokenProvider"]),
+        .library(name: "KaseyAuth", targets: ["KaseyAuth"]),
+    ],
+    dependencies: [
+        .package(url: "https://github.com/kaseyb002/KaseyHTTP", branch: "main"),
+        .package(url: "https://github.com/kaseyb002/KaseyCodableStore", branch: "main"),
+        .package(url: "https://github.com/kaseyb002/KaseyExtensions", branch: "main"),
+        .package(url: "https://github.com/kishikawakatsumi/KeychainAccess", branch: "master"),
     ],
     targets: [
-        // Targets are the basic building blocks of a package, defining a module or a test suite.
-        // Targets can depend on other targets in this package and products from dependencies.
         .target(
-            name: "KaseyAuth"
+            name: "KaseyAuth",
+            dependencies: [
+                .product(name: "KaseyHTTP", package: "KaseyHTTP"),
+                .product(name: "KaseyExtensions", package: "KaseyExtensions"),
+            ],
+        ),
+        .target(
+            name: "KaseyAuthClient",
+            dependencies: [
+                "KaseyAuthModel",
+                "KaseyAuthTokenProvider",
+                .product(name: "KaseyHTTP", package: "KaseyHTTP"),
+                .product(name: "KaseyExtensions", package: "KaseyExtensions"),
+            ],
+        ),
+        .target(
+            name: "KaseyAuthDataStore",
+            dependencies: [
+                "KaseyAuthClient",
+                "KaseyAuthModel",
+                "KaseyAuthTokenProvider",
+                .product(name: "KaseyExtensions", package: "KaseyExtensions"),
+            ],
+            swiftSettings: [
+                .unsafeFlags([
+                    "-warn-concurrency",
+                    "-strict-concurrency=complete"
+                ])
+            ],
+        ),
+        .target(
+            name: "KaseyAuthModel",
+            dependencies: [
+                .product(name: "KaseyExtensions", package: "KaseyExtensions"),
+            ],
+        ),
+        .target(
+            name: "KaseyAuthTokenProvider",
+            dependencies: [
+                "KaseyAuthModel",
+                .product(name: "KaseyCodableStore", package: "KaseyCodableStore"),
+                .product(name: "KaseyExtensions", package: "KaseyExtensions"),
+                .product(name: "KeychainAccess", package: "KeychainAccess"),
+            ],
         ),
         .testTarget(
             name: "KaseyAuthTests",

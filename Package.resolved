@@ -1,0 +1,42 @@
+{
+  "originHash" : "fdea84ae4c5579d83379dc1bac2ab9fe2015e72b8912d690ca1fd0e6d6e9617a",
+  "pins" : [
+    {
+      "identity" : "kaseycodablestore",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/kaseyb002/KaseyCodableStore",
+      "state" : {
+        "branch" : "main",
+        "revision" : "39731a08329e707f9a085b8cf7a77fd1b494cd45"
+      }
+    },
+    {
+      "identity" : "kaseyextensions",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/kaseyb002/KaseyExtensions",
+      "state" : {
+        "branch" : "main",
+        "revision" : "d3f84906cdf804b543afd9cf065dce6dd33b4ff6"
+      }
+    },
+    {
+      "identity" : "kaseyhttp",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/kaseyb002/KaseyHTTP",
+      "state" : {
+        "branch" : "main",
+        "revision" : "491e890a77e361e062c6a7aad13231a61f9c8820"
+      }
+    },
+    {
+      "identity" : "keychainaccess",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/kishikawakatsumi/KeychainAccess",
+      "state" : {
+        "branch" : "master",
+        "revision" : "e0c7eebc5a4465a3c4680764f26b7a61f567cdaf"
+      }
+    }
+  ],
+  "version" : 3
+}

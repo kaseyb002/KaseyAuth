@@ -3,10 +3,13 @@ import Combine
 import Foundation
 import KaseyHTTP
 
-public final actor AuthedHTTPClient: HTTPClient, @unchecked Sendable {
+public final class AuthedHTTPClient: HTTPClient {
     private let httpClient: any HTTPClient
     private let authTokenProvider: any AuthTokenProvider
-    public let didDetectUnauthorized: PassthroughSubject<Void, Never> = .init()
+    private let didDetectUnauthorizedSubject: PassthroughSubject<Void, Never> = .init()
+    public var didDetectUnauthorized: AnyPublisher<Void, Never> {
+        didDetectUnauthorizedSubject.eraseToAnyPublisher()
+    }
     
     public init(
         httpClient: any HTTPClient,
@@ -19,7 +22,9 @@ public final actor AuthedHTTPClient: HTTPClient, @unchecked Sendable {
     public func send(
         _ request: any HTTPRequestable
     ) async throws -> HTTPResponse {
-        let urlPath: String = request.url?.absoluteString ?? "empty URL"
+        guard let urlPath: String = request.url?.absoluteString else {
+            throw AuthError.emptyURL
+        }
         var timeTracker: TimeTracker = .init(
             operation: "\(request.method.rawValue) \(urlPath)"
         )
@@ -34,16 +39,16 @@ public final actor AuthedHTTPClient: HTTPClient, @unchecked Sendable {
         } catch let error as HTTPResponseError {
             if let status: HTTPResponseStatus = error.response.status,
                status == .unauthorized {
-                didDetectUnauthorized.send(())
+                didDetectUnauthorizedSubject.send(())
             }
             logIt(.error, "🌐 \(urlPath) Failed", error: error)
             throw error
         } catch let error as HTTPError {
             logIt(.error, "🌐 \(urlPath) Failed", error: error)
-            throw PokerFaceClientError.httpKitError(error)
+            throw KaseyClientError.httpKitError(error)
         } catch let error as AuthError {
             if error == .notSignedIn {
-                didDetectUnauthorized.send(())
+                didDetectUnauthorizedSubject.send(())
             }
             logIt(.error, "🌐 \(urlPath) Failed", error: error)
             throw error

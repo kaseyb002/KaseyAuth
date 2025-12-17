@@ -5,7 +5,7 @@ import KeychainAccess
 import KaseyExtensions
 
 public final actor DefaultAuthClient: AuthClient {
-    private let hostAddress: HostAddress
+    public private(set) var hostAddress: HostAddress
     private let httpClient: HTTPClient & Sendable
     private let decoder: JSONDecoder
     
@@ -88,7 +88,7 @@ extension DefaultAuthClient {
             let response: KeyResponse = try await httpClient.sendAuthedRequest(request)
             return TokenResponse(
                 token: response.key,
-                isNew: response.isNew
+                isNewAccount: response.isNew ?? false,
             )
             
         case .apple(let idToken, let accessToken, let name):
@@ -101,8 +101,12 @@ extension DefaultAuthClient {
             let response: KeyResponse = try await httpClient.sendAuthedRequest(request)
             return TokenResponse(
                 token: response.key,
-                isNew: response.isNew
+                isNewAccount: response.isNew ?? false,
             )
         }
+    }
+    
+    public func update(hostAddress: HostAddress) async throws {
+        self.hostAddress = hostAddress
     }
 }

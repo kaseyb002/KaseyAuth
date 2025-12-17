@@ -3,11 +3,11 @@ import Foundation
 extension TokenResponse {
     public static func fake(
         token: String = UUID().uuidString,
-        isNew: Bool? = false
+        isNewAccount: Bool = false,
     ) -> TokenResponse {
         .init(
             token: token,
-            isNew: isNew
+            isNewAccount: isNewAccount,
         )
     }
 }

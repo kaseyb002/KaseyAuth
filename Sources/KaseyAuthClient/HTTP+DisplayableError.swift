@@ -2,7 +2,7 @@ import Foundation
 import KaseyHTTP
 import KaseyExtensions
 
-enum PokerFaceClientError: DisplayableError {
+enum KaseyClientError: DisplayableError {
     case httpKitError(HTTPError)
     
     var displayableErrorTitle: String {

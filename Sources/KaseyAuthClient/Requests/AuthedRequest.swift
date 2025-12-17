@@ -1,4 +1,5 @@
 import Foundation
+import KaseyAuthModel
 import KaseyHTTP
 import KaseyExtensions
 

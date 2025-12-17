@@ -1,7 +1,7 @@
 import Foundation
 import KaseyAuthModel
 
-public protocol AuthClient: Sendable {
+public protocol AuthClient: Actor, Sendable {
     func createAccount(
         email: String,
         password: String
@@ -10,4 +10,8 @@ public protocol AuthClient: Sendable {
     func signIn(
         method: SignInMethod
     ) async throws -> TokenResponse
+    
+    func update(hostAddress: HostAddress) async throws
+    
+    var hostAddress: HostAddress { get }
 }

@@ -1,6 +1,51 @@
 {
-  "originHash" : "fdea84ae4c5579d83379dc1bac2ab9fe2015e72b8912d690ca1fd0e6d6e9617a",
+  "originHash" : "d1015d9687b5b92ad19536d6309dec1ccea086d03e0ca2f4ad34d7a2e6ed397e",
   "pins" : [
+    {
+      "identity" : "appauth-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/openid/AppAuth-iOS.git",
+      "state" : {
+        "revision" : "2781038865a80e2c425a1da12cc1327bcd56501f",
+        "version" : "1.7.6"
+      }
+    },
+    {
+      "identity" : "googlesignin-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/google/GoogleSignIn-iOS",
+      "state" : {
+        "revision" : "a7965d134c5d3567026c523e0a8a583f73b62b0d",
+        "version" : "7.1.0"
+      }
+    },
+    {
+      "identity" : "gtm-session-fetcher",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/google/gtm-session-fetcher.git",
+      "state" : {
+        "revision" : "a2ab612cb980066ee56d90d60d8462992c07f24b",
+        "version" : "3.5.0"
+      }
+    },
+    {
+      "identity" : "gtmappauth",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/google/GTMAppAuth.git",
+      "state" : {
+        "revision" : "5d7d66f647400952b1758b230e019b07c0b4b22a",
+        "version" : "4.1.1"
+      }
+    },
+    {
+      "identity" : "hudkit-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/kaseyb002/HUDKit-ios",
+      "state" : {
+        "branch" : "main",
+        "revision" : "a75e2a9b92f3d348f18ac368a4ebfdd7ce040a6c"
+      }
+    },
     {
       "identity" : "kaseycodablestore",
       "kind" : "remoteSourceControl",
@@ -16,7 +61,7 @@
       "location" : "https://github.com/kaseyb002/KaseyExtensions",
       "state" : {
         "branch" : "main",
-        "revision" : "d3f84906cdf804b543afd9cf065dce6dd33b4ff6"
+        "revision" : "5c0ef290155b203faa1c928cbf071d8ed3af4da6"
       }
     },
     {
@@ -25,7 +70,25 @@
       "location" : "https://github.com/kaseyb002/KaseyHTTP",
       "state" : {
         "branch" : "main",
-        "revision" : "491e890a77e361e062c6a7aad13231a61f9c8820"
+        "revision" : "c12139814b31a51ad8b6fc75f8b96103fe334554"
+      }
+    },
+    {
+      "identity" : "kaseyimageloader",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/kaseyb002/KaseyImageLoader",
+      "state" : {
+        "branch" : "main",
+        "revision" : "464174d9ec2ee071f39dd856d7d010e1f9e198f2"
+      }
+    },
+    {
+      "identity" : "kaseyui",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/kaseyb002/KaseyUI",
+      "state" : {
+        "branch" : "main",
+        "revision" : "b7ca3af7c4c966739bf5a629a4bccfa30fffd704"
       }
     },
     {
@@ -35,6 +98,42 @@
       "state" : {
         "branch" : "master",
         "revision" : "e0c7eebc5a4465a3c4680764f26b7a61f567cdaf"
+      }
+    },
+    {
+      "identity" : "nuke",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/kean/Nuke",
+      "state" : {
+        "branch" : "main",
+        "revision" : "88849b71eda654a2f4326801d96cc3b01d0d7efa"
+      }
+    },
+    {
+      "identity" : "sdwebimage",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/SDWebImage/SDWebImage.git",
+      "state" : {
+        "revision" : "36e79ba485e9bb4d3cd4e3318908866dac5e7b51",
+        "version" : "5.21.5"
+      }
+    },
+    {
+      "identity" : "sdwebimageswiftui",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/SDWebImage/SDWebImageSwiftUI.git",
+      "state" : {
+        "revision" : "0e331457ca9af2f0b08bcaa138a91ffb907b004f",
+        "version" : "3.1.4"
+      }
+    },
+    {
+      "identity" : "toastkit-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/kaseyb002/ToastKit-ios",
+      "state" : {
+        "branch" : "main",
+        "revision" : "b97504ffa7609b1c2b8cb3eb531f9656c7fda534"
       }
     }
   ],

@@ -17,7 +17,6 @@ let package = Package(
         .library(name: "KaseyAuthScreens", targets: ["KaseyAuthScreens"]),
         .library(name: "KaseyAuthTokenProvider", targets: ["KaseyAuthTokenProvider"]),
         .library(name: "KaseyAuthUI", targets: ["KaseyAuthUI"]),
-        .library(name: "KaseyAuth", targets: ["KaseyAuth"]),
     ],
     dependencies: [
         .package(url: "https://github.com/google/GoogleSignIn-iOS", from: "7.0.0"),
@@ -28,13 +27,6 @@ let package = Package(
         .package(url: "https://github.com/kishikawakatsumi/KeychainAccess", branch: "master"),
     ],
     targets: [
-        .target(
-            name: "KaseyAuth",
-            dependencies: [
-                .product(name: "KaseyHTTP", package: "KaseyHTTP"),
-                .product(name: "KaseyExtensions", package: "KaseyExtensions"),
-            ],
-        ),
         .target(
             name: "KaseyAuthClient",
             dependencies: [
@@ -89,7 +81,14 @@ let package = Package(
         ),
         .testTarget(
             name: "KaseyAuthTests",
-            dependencies: ["KaseyAuth"]
+            dependencies: [
+                "KaseyAuthDataStore",
+                "KaseyAuthClient",
+                "KaseyAuthModel",
+                "KaseyAuthScreens",
+                "KaseyAuthTokenProvider",
+                "KaseyAuthUI",
+            ]
         ),
     ]
 )

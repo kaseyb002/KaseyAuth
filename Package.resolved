@@ -1,5 +1,5 @@
 {
-  "originHash" : "d1015d9687b5b92ad19536d6309dec1ccea086d03e0ca2f4ad34d7a2e6ed397e",
+  "originHash" : "2f6c3cd0a7e2370845d98c85b0b98226fa25ed39348058ac82a182b60f5c9565",
   "pins" : [
     {
       "identity" : "appauth-ios",
@@ -52,7 +52,7 @@
       "location" : "https://github.com/kaseyb002/KaseyCodableStore",
       "state" : {
         "branch" : "main",
-        "revision" : "39731a08329e707f9a085b8cf7a77fd1b494cd45"
+        "revision" : "a55d5bc31766e81bfd434e6f19c200437d31f523"
       }
     },
     {
@@ -88,7 +88,7 @@
       "location" : "https://github.com/kaseyb002/KaseyUI",
       "state" : {
         "branch" : "main",
-        "revision" : "b7ca3af7c4c966739bf5a629a4bccfa30fffd704"
+        "revision" : "84a751b0eb37fb73186c32fc01ee04520f4a65ef"
       }
     },
     {

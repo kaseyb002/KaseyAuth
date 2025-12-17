@@ -3,15 +3,15 @@ import KaseyCodableStore
 import Foundation
 import KeychainAccess
 
-public final class DefaultAuthTokenProvider: AuthTokenProvider {
+public final actor DefaultAuthTokenProvider: AuthTokenProvider {
     private let serviceKey: String
     private let tokenKey: String
-    private let savedTokenEventFileStore: any CodableStore
+    private let savedTokenEventFileStore: any CodableStore<SavedTokenEvent>
     
     public init(
         serviceKey: String,
         tokenKey: String,
-        savedTokenEventFileStore: any CodableStore
+        savedTokenEventFileStore: any CodableStore<SavedTokenEvent>
     ) {
         self.serviceKey = serviceKey
         self.tokenKey = tokenKey
@@ -29,7 +29,7 @@ public final class DefaultAuthTokenProvider: AuthTokenProvider {
     }
     
     public func token() async throws -> String? {
-        guard (try? await savedTokenEventFileStore.retrieve(type: SavedTokenEvent.self)) != nil else {
+        guard (try? await savedTokenEventFileStore.retrieve()) != nil else {
             return nil
         }
         let keychain: Keychain = .init(service: serviceKey)

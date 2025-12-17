@@ -7,9 +7,7 @@ extension SignInToContinueView {
             deps.dataStore.didUpdateHostAddress
                 .receive(on: DispatchQueue.main)
                 .sink { hostAddress in
-                    Task { @MainActor in
-                        handle(action: .dataUpdate(.hostAddressUpdated(hostAddress)))
-                    }
+                    handle(action: .dataUpdate(.hostAddressUpdated(hostAddress)))
                 },
         ]
     }

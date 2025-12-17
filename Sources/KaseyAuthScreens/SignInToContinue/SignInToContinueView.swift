@@ -141,11 +141,3 @@ extension SignInToContinueView {
         }
     }
 }
-
-private extension View {
-    func elevatedBackground() -> some View {
-        self
-            .padding()
-            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 20))
-    }
-}

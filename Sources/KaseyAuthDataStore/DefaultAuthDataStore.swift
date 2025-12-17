@@ -76,7 +76,7 @@ extension DefaultAuthDataStore {
         didSignOutSubject.send()
     }
     
-    public func removeStoredUser() async throws {
+    private func removeStoredUser() async throws {
         try? await externalStore.deletePushRegistration()
         try? await externalStore.deleteStoredUser()
         try? await externalStore.deleteCaches()

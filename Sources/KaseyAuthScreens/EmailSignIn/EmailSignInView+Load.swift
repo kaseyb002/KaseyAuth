@@ -1,7 +1,7 @@
 import Foundation
 
 extension EmailSignInView {
-    nonisolated static func load(
+    static func load(
         dataStore: EmailSignInViewDataStore,
         requiredData: EmailSignInViewRequiredData,
         isPresentedModally: Bool

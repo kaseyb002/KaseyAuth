@@ -5,4 +5,3 @@ extension AuthError {
         .notSignedIn
     }
 }
-

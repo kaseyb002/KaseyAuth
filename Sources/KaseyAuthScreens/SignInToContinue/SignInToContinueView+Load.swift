@@ -2,7 +2,7 @@ import Foundation
 import KaseyAuthModel
 
 extension SignInToContinueView {
-    nonisolated static func load(
+    static func load(
         dataStore: SignInToContinueViewDataStore,
         requiredData: SignInToContinueViewRequiredData,
         isPresentedModally: Bool

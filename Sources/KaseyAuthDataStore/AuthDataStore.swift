@@ -15,8 +15,6 @@ public protocol AuthDataStore: Actor, Sendable {
 
     func signOut() async throws
 
-    func removeStoredUser() async throws
-
     func update(hostAddress: HostAddress) async throws
 
     func hostAddress() async throws -> HostAddress

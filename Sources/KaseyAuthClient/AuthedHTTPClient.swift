@@ -3,8 +3,8 @@ import Combine
 import Foundation
 import KaseyHTTP
 
-public final class AuthedHTTPClient: HTTPClient {
-    private let httpClient: any HTTPClient
+public final actor AuthedHTTPClient: HTTPClient {
+    private let httpClient: any HTTPClient & Sendable
     private let authTokenProvider: any AuthTokenProvider
     private let didDetectUnauthorizedSubject: PassthroughSubject<Void, Never> = .init()
     public var didDetectUnauthorized: AnyPublisher<Void, Never> {
@@ -12,7 +12,7 @@ public final class AuthedHTTPClient: HTTPClient {
     }
     
     public init(
-        httpClient: any HTTPClient,
+        httpClient: any HTTPClient & Sendable,
         authTokenProvider: any AuthTokenProvider
     ) {
         self.httpClient = httpClient
@@ -29,7 +29,7 @@ public final class AuthedHTTPClient: HTTPClient {
             operation: "\(request.method.rawValue) \(urlPath)"
         )
         do {
-            let authenticatedRequest: AuthenticatedRequest = try await authenticated(
+            let authenticatedRequest: AuthenticatedRequest = try await authenticatedRequest(
                 request: request
             )
             let response: HTTPResponse = try await httpClient.send(authenticatedRequest)
@@ -58,7 +58,7 @@ public final class AuthedHTTPClient: HTTPClient {
         }
     }
             
-    private func authenticated(
+    private func authenticatedRequest(
         request: any HTTPRequestable
     ) async throws -> AuthenticatedRequest {
         guard let token: String = try await authTokenProvider.token() else {
